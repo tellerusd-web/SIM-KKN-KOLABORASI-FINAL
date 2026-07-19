@@ -17,7 +17,7 @@ import {
   CheckCircle,
   Users2
 } from 'lucide-react';
-import { UserSession, UserRole } from '../types';
+import { UserSession, UserRole, Peserta } from '../types';
 import { KELOMPOK_LIST, DPL_LIST } from '../data/initialData';
 
 // Map each of the 5 groups (in Babulu subdistrict) with their Ketua and Anggota
@@ -104,6 +104,8 @@ interface PengaturanViewProps {
   onResetDatabase: () => void;
   isProductionMode: boolean;
   onToggleProductionMode: (enabled: boolean) => void;
+  pesertaList?: Peserta[];
+  onEditPeserta?: (id: string, peserta: Partial<Peserta>) => Promise<void>;
 }
 
 export default function PengaturanView({
@@ -111,7 +113,9 @@ export default function PengaturanView({
   onChangeSession,
   onResetDatabase,
   isProductionMode,
-  onToggleProductionMode
+  onToggleProductionMode,
+  pesertaList = [],
+  onEditPeserta
 }: PengaturanViewProps) {
   
   // Local state for form
@@ -133,7 +137,7 @@ export default function PengaturanView({
     setDplName(session.dplName || DPL_LIST[0]);
   }, [session]);
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email) {
       alert('Nama dan Email wajib diisi!');
@@ -148,6 +152,23 @@ export default function PengaturanView({
       kelompok: (role === 'mahasiswa' || role === 'ketua') ? kelompok : undefined,
       dplName: (role === 'dpl') ? dplName : undefined
     });
+
+    // Also update matching student in Firestore (pesertaList) so it is persistent!
+    if ((role === 'mahasiswa' || role === 'ketua') && session.nim && onEditPeserta) {
+      const matchedPeserta = pesertaList.find(p => p.nim === session.nim);
+      if (matchedPeserta) {
+        try {
+          await onEditPeserta(matchedPeserta.id, {
+            nama: name,
+            email: email,
+            nim: nim,
+            kelompok: kelompok
+          });
+        } catch (err) {
+          console.error('Gagal menyimpan ke Firebase:', err);
+        }
+      }
+    }
 
     setIsSaved(true);
     setTimeout(() => setIsSaved(false), 3000);
@@ -170,18 +191,34 @@ export default function PengaturanView({
       nextEmail = 'rais.abdullah@unmul.ac.id';
       nextDpl = 'Dr. H. Rais Abdullah, MA., Ph.D';
     } else if (selectedRole === 'ketua') {
-      const activeKel = (nextKel && nextKel in MAPPING_DEMO_KKS.ketua) ? nextKel as keyof typeof MAPPING_DEMO_KKS.ketua : 'Kelompok 01';
-      const data = MAPPING_DEMO_KKS.ketua[activeKel];
-      nextName = data.name || `Ketua ${activeKel}`;
-      nextEmail = data.email || `ketua.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
-      nextNim = data.nim || 'Belum diatur';
+      const activeKel = nextKel || 'Kelompok 01';
+      const matched = pesertaList.find(p => p.kelompok === activeKel && p.jabatan === 'Ketua Kelompok');
+      if (matched) {
+        nextName = matched.nama;
+        nextEmail = matched.email;
+        nextNim = matched.nim;
+      } else {
+        const activeKelMapping = (activeKel in MAPPING_DEMO_KKS.ketua) ? activeKel as keyof typeof MAPPING_DEMO_KKS.ketua : 'Kelompok 01';
+        const data = MAPPING_DEMO_KKS.ketua[activeKelMapping];
+        nextName = data.name || `Ketua ${activeKel}`;
+        nextEmail = data.email || `ketua.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
+        nextNim = data.nim || 'Belum diatur';
+      }
       nextKel = activeKel;
     } else {
-      const activeKel = (nextKel && nextKel in MAPPING_DEMO_KKS.mahasiswa) ? nextKel as keyof typeof MAPPING_DEMO_KKS.mahasiswa : 'Kelompok 01';
-      const data = MAPPING_DEMO_KKS.mahasiswa[activeKel];
-      nextName = data.name || `Anggota ${activeKel}`;
-      nextEmail = data.email || `anggota.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
-      nextNim = data.nim || 'Belum diatur';
+      const activeKel = nextKel || 'Kelompok 01';
+      const matched = pesertaList.find(p => p.kelompok === activeKel && p.jabatan === 'Anggota Mahasiswa');
+      if (matched) {
+        nextName = matched.nama;
+        nextEmail = matched.email;
+        nextNim = matched.nim;
+      } else {
+        const activeKelMapping = (activeKel in MAPPING_DEMO_KKS.mahasiswa) ? activeKel as keyof typeof MAPPING_DEMO_KKS.mahasiswa : 'Kelompok 01';
+        const data = MAPPING_DEMO_KKS.mahasiswa[activeKelMapping];
+        nextName = data.name || `Anggota ${activeKel}`;
+        nextEmail = data.email || `anggota.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
+        nextNim = data.nim || 'Belum diatur';
+      }
       nextKel = activeKel;
     }
 
@@ -288,6 +325,10 @@ export default function PengaturanView({
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
               {Object.entries(MAPPING_DEMO_KKS[role === 'ketua' ? 'ketua' : 'mahasiswa']).map(([key, data]) => {
                 const isActive = kelompok === key;
+                const currentJabatan = role === 'ketua' ? 'Ketua Kelompok' : 'Anggota Mahasiswa';
+                const matchedStudent = pesertaList.find(p => p.kelompok === key && p.jabatan === currentJabatan);
+                const displayName = matchedStudent ? matchedStudent.nama : (role === 'ketua' ? `Ketua ${key}` : `Anggota ${key}`);
+                const displayNim = matchedStudent ? matchedStudent.nim : 'Belum diatur';
                 return (
                   <button
                     key={key}
@@ -304,10 +345,10 @@ export default function PengaturanView({
                       <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{data.desa}</p>
                     </div>
                     <div className="mt-2 pt-1.5 border-t border-slate-100 w-full">
-                      <p className="text-[10px] text-emerald-600 font-bold truncate">
-                        {role === 'ketua' ? 'Ketua Kelompok' : 'Anggota Mhs'}
+                      <p className="text-[10px] text-emerald-600 font-bold truncate" title={displayName}>
+                        {displayName}
                       </p>
-                      <p className="text-[9px] text-slate-400 mt-0.5 font-mono truncate">Belum diatur</p>
+                      <p className="text-[9px] text-slate-400 mt-0.5 font-mono truncate">{displayNim}</p>
                     </div>
                   </button>
                 );

@@ -26,6 +26,7 @@ export interface Peserta {
   lokasiKkn: string;
   namaDpl: string;
   kontakDarurat: string;
+  jabatan?: string;
 }
 
 export type PresensiStatus = 'hadir' | 'sakit' | 'izin' | 'tidak hadir';

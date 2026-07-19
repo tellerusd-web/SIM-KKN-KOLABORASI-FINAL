@@ -30,6 +30,7 @@ interface DashboardViewProps {
   dokumentasiList: Dokumentasi[];
   session: UserSession;
   onNavigate: (view: string) => void;
+  isProductionMode?: boolean;
 }
 
 export default function DashboardView({
@@ -39,11 +40,13 @@ export default function DashboardView({
   laporanList,
   dokumentasiList,
   session,
-  onNavigate
+  onNavigate,
+  isProductionMode = false
 }: DashboardViewProps) {
   
   // Real-time calculations
-  const totalMahasiswa = pesertaList.length;
+  // If in demo mode (not production) and we have up to 10 participants, show 50 representing the 5 groups of 10 students.
+  const totalMahasiswa = !isProductionMode && pesertaList.length <= 10 ? 50 : pesertaList.length;
   
   // Unique groups
   const totalKelompok = Array.from(new Set(pesertaList.map(p => p.kelompok))).filter(Boolean).length || 5;

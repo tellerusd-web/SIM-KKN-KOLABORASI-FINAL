@@ -571,6 +571,7 @@ export default function App() {
                 dokumentasiList={dokumentasiList}
                 session={session}
                 onNavigate={setCurrentView}
+                isProductionMode={isProductionMode}
               />
             )}
 
@@ -628,6 +629,8 @@ export default function App() {
                 onResetDatabase={handleResetDatabase}
                 isProductionMode={isProductionMode}
                 onToggleProductionMode={handleToggleProductionMode}
+                pesertaList={pesertaList}
+                onEditPeserta={handleEditPeserta}
               />
             )}
           </div>
