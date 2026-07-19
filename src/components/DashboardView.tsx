@@ -49,7 +49,7 @@ export default function DashboardView({
   const totalKelompok = Array.from(new Set(pesertaList.map(p => p.kelompok))).filter(Boolean).length || 5;
   
   // Unique locations
-  const totalLokasi = Array.from(new Set(pesertaList.map(p => p.lokasiKkn))).filter(Boolean).length || 3;
+  const totalLokasi = Array.from(new Set(pesertaList.map(p => p.lokasiKkn))).filter(Boolean).length || 5;
   
   // Attendance today (using current date YYYY-MM-DD or the static mock date 2026-07-14)
   const todayStr = '2026-07-14';
@@ -70,11 +70,11 @@ export default function DashboardView({
   // Let's analyze groups: 'Kelompok 01', 'Kelompok 02', etc.
   const groupsWithAttention = React.useMemo(() => {
     const list = [
-      { id: '1', nama: 'Kelompok 01', lokasi: 'Desa Suka Maju', issues: [] as string[], type: 'warning' },
-      { id: '2', nama: 'Kelompok 02', lokasi: 'Desa Mulia Jaya', issues: [] as string[], type: 'warning' },
-      { id: '3', nama: 'Kelompok 03', lokasi: 'Kelurahan Bukit Harapan', issues: [] as string[], type: 'warning' },
-      { id: '4', nama: 'Kelompok 04', lokasi: 'Desa Karya Jaya', issues: [] as string[], type: 'warning' },
-      { id: '5', nama: 'Kelompok 05', lokasi: 'Kelurahan Lempake', issues: [] as string[], type: 'warning' },
+      { id: '1', nama: 'Kelompok 01', lokasi: 'Desa Babulu Laut, Kecamatan Babulu, Kabupaten Penajam Paser Utara', issues: [] as string[], type: 'warning' },
+      { id: '2', nama: 'Kelompok 02', lokasi: 'Desa Babulu Darat, Kecamatan Babulu, Kabupaten Penajam Paser Utara', issues: [] as string[], type: 'warning' },
+      { id: '3', nama: 'Kelompok 03', lokasi: 'Desa Rintik, Kecamatan Babulu, Kabupaten Penajam Paser Utara', issues: [] as string[], type: 'warning' },
+      { id: '4', nama: 'Kelompok 04', lokasi: 'Desa Labangka Barat, Kecamatan Babulu, Kabupaten Penajam Paser Utara', issues: [] as string[], type: 'warning' },
+      { id: '5', nama: 'Kelompok 05', lokasi: 'Desa Labangka, Kecamatan Babulu, Kabupaten Penajam Paser Utara', issues: [] as string[], type: 'warning' },
     ];
 
     return list.map(g => {
@@ -137,18 +137,18 @@ export default function DashboardView({
       className="space-y-6"
     >
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#1E3A8A] to-[#1e40af] rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-500 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
         <div className="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10 pointer-events-none">
           <Activity size={320} />
         </div>
         <div className="relative z-10 max-w-2xl">
-          <span className="bg-sky-500/30 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+          <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
             Portal Kolaborasi KKN Kaltim
           </span>
           <h1 className="text-2xl md:text-3xl font-bold mt-2 tracking-tight">
             Selamat datang di SIM KKN Kolaborasi!
           </h1>
-          <p className="text-teal-100 mt-2 text-sm leading-relaxed">
+          <p className="text-white/90 mt-2 text-sm leading-relaxed">
             Sistem terpadu untuk menyinkronkan seluruh agenda, program kerja, presensi, dan pelaporan harian mahasiswa KKN Kolaborasi di Provinsi Kalimantan Timur. 
             Saat ini Anda masuk sebagai <strong className="text-white underline">{session.name}</strong> ({session.role.toUpperCase()}).
           </p>
@@ -161,18 +161,18 @@ export default function DashboardView({
         <motion.div 
           variants={cardVariants}
           onClick={() => onNavigate('data')}
-          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-[#1E3A8A] cursor-pointer transition-all duration-200 group relative overflow-hidden"
+          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-emerald-500 cursor-pointer transition-all duration-200 group relative overflow-hidden"
           id="stat-mahasiswa"
         >
           <div className="flex items-center justify-between">
             <span className="text-slate-500 text-xs md:text-sm font-medium">Total Mahasiswa</span>
-            <div className="p-2 bg-blue-50 text-[#1E3A8A] rounded-lg group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-amber-500 group-hover:text-white transition-colors">
               <Users size={18} />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl md:text-3xl font-bold text-slate-800">{totalMahasiswa}</span>
-            <span className="text-xs text-[#1E3A8A] font-medium">Orang</span>
+            <span className="text-xs text-emerald-600 font-medium">Orang</span>
           </div>
           <div className="mt-2 text-xs text-slate-400 flex items-center">
             Lihat daftar peserta <ChevronRight size={12} className="ml-1" />
@@ -183,18 +183,18 @@ export default function DashboardView({
         <motion.div 
           variants={cardVariants}
           onClick={() => onNavigate('data')}
-          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-[#1E3A8A] cursor-pointer transition-all duration-200 group relative overflow-hidden"
+          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-emerald-500 cursor-pointer transition-all duration-200 group relative overflow-hidden"
           id="stat-kelompok"
         >
           <div className="flex items-center justify-between">
             <span className="text-slate-500 text-xs md:text-sm font-medium">Total Kelompok</span>
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-amber-500 group-hover:text-white transition-colors">
               <FolderGit2 size={18} />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl md:text-3xl font-bold text-slate-800">{totalKelompok}</span>
-            <span className="text-xs text-blue-600 font-medium">Kelompok</span>
+            <span className="text-xs text-emerald-600 font-medium">Kelompok</span>
           </div>
           <div className="mt-2 text-xs text-slate-400 flex items-center">
             Penyebaran posko KKN <ChevronRight size={12} className="ml-1" />
@@ -205,18 +205,18 @@ export default function DashboardView({
         <motion.div 
           variants={cardVariants}
           onClick={() => onNavigate('data')}
-          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-[#1E3A8A] cursor-pointer transition-all duration-200 group relative overflow-hidden"
+          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-emerald-500 cursor-pointer transition-all duration-200 group relative overflow-hidden"
           id="stat-lokasi"
         >
           <div className="flex items-center justify-between">
             <span className="text-slate-500 text-xs md:text-sm font-medium">Lokasi KKN</span>
-            <div className="p-2 bg-amber-50 text-amber-600 rounded-lg group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-amber-500 group-hover:text-white transition-colors">
               <MapPin size={18} />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl md:text-3xl font-bold text-slate-800">{totalLokasi}</span>
-            <span className="text-xs text-amber-600 font-medium">Desa/Kel</span>
+            <span className="text-xs text-emerald-600 font-medium">Desa/Kel</span>
           </div>
           <div className="mt-2 text-xs text-slate-400 flex items-center">
             Wilayah Kaltim <ChevronRight size={12} className="ml-1" />
@@ -227,12 +227,12 @@ export default function DashboardView({
         <motion.div 
           variants={cardVariants}
           onClick={() => onNavigate('presensi')}
-          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-[#1E3A8A] cursor-pointer transition-all duration-200 group relative overflow-hidden"
+          className="bg-white p-4 rounded-xl shadow-xs border border-slate-100 hover:border-emerald-500 cursor-pointer transition-all duration-200 group relative overflow-hidden"
           id="stat-presensi"
         >
           <div className="flex items-center justify-between">
             <span className="text-slate-500 text-xs md:text-sm font-medium">Presensi Hari Ini</span>
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-amber-500 group-hover:text-white transition-colors">
               <CalendarCheck2 size={18} />
             </div>
           </div>
@@ -302,12 +302,12 @@ export default function DashboardView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-2">
           <div>
             <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-              <TrendingUp size={20} className="text-[#1E3A8A]" />
+              <TrendingUp size={20} className="text-emerald-600" />
               Progress Real-Time Program Kerja Kelompok KKN
             </h2>
             <p className="text-slate-500 text-xs">Peta capaian implementasi program kerja unggulan di setiap wilayah desa bimbingan.</p>
           </div>
-          <span className="text-xs bg-blue-50 text-[#1E3A8A] px-2.5 py-1 rounded-md font-medium border border-blue-100 self-start sm:self-auto">
+          <span className="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-medium border border-emerald-100 self-start sm:self-auto">
             Metode: Akumulatif
           </span>
         </div>
@@ -328,17 +328,17 @@ export default function DashboardView({
               <div key={kelName} className="space-y-1">
                 <div className="flex justify-between text-xs font-medium">
                   <span className="text-slate-700">{kelName} <span className="text-slate-400 font-normal">({lokasiShort})</span></span>
-                  <span className="text-[#1E3A8A]">{percent}% Progres</span>
+                  <span className="text-emerald-600 font-semibold">{percent}% Progres</span>
                 </div>
                 <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">
                   <div 
                     style={{ width: `${total > 0 ? (selesai / total) * 100 : 30 + idx * 10}%` }} 
-                    className="bg-[#1E3A8A] h-full transition-all duration-500"
+                    className="bg-emerald-600 h-full transition-all duration-500"
                     title="Selesai"
                   />
                   <div 
                     style={{ width: `${total > 0 ? (berjalan / total) * 100 : 20 + idx * 5}%` }} 
-                    className="bg-sky-400 h-full transition-all duration-500"
+                    className="bg-amber-400 h-full transition-all duration-500"
                     title="Berjalan"
                   />
                 </div>
@@ -409,7 +409,7 @@ export default function DashboardView({
                             onNavigate('laporan');
                           }
                         }}
-                        className="text-xs bg-[#1E3A8A] hover:bg-blue-850 text-white font-medium px-3 py-1.5 rounded-lg shadow-sm transition-colors cursor-pointer"
+                        className="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-3 py-1.5 rounded-lg shadow-sm transition-colors cursor-pointer"
                       >
                         Periksa Detail
                       </button>

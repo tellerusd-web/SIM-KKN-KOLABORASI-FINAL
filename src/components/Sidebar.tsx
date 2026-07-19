@@ -48,12 +48,12 @@ export default function Sidebar({
   ];
 
   return (
-    <aside className="w-64 bg-[#1E3A8A] text-white h-full flex flex-col justify-between border-r border-[#152a65]">
+    <aside className="w-64 bg-gradient-to-b from-emerald-800 via-emerald-700 to-amber-500 text-white h-full flex flex-col justify-between border-r border-emerald-800/30">
       {/* Brand Logo & Name */}
       <div>
         <div className="p-6 border-b border-white/10">
-          <h1 className="font-extrabold text-lg text-[#38BDF8] tracking-tight leading-tight">SIM KKN</h1>
-          <p className="text-xs text-white/80 font-normal">Kolaborasi Kalimantan Timur</p>
+          <h1 className="font-extrabold text-lg text-amber-200 tracking-tight leading-tight">SIM KKN</h1>
+          <p className="text-xs text-white/90 font-normal">Kolaborasi Kalimantan Timur</p>
         </div>
 
         {/* User Info Card in Sidebar */}
@@ -63,7 +63,7 @@ export default function Sidebar({
           </div>
           <div className="min-w-0">
             <p className="text-xs font-bold text-white truncate">{session.name}</p>
-            <span className="inline-block bg-white/10 text-[#38BDF8] text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mt-1">
+            <span className="inline-block bg-white/10 text-amber-200 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mt-1">
               {session.role}
             </span>
           </div>
@@ -80,8 +80,8 @@ export default function Sidebar({
                 onClick={() => onNavigate(item.id)}
                 className={`w-full flex items-center justify-between px-5 py-3 text-sm transition-all cursor-pointer border-l-4 ${
                   isActive 
-                    ? 'bg-white/10 text-white border-l-[#38BDF8]' 
-                    : 'text-white/70 hover:bg-white/10 hover:text-white border-l-transparent'
+                    ? 'bg-white/15 text-white border-l-amber-200' 
+                    : 'text-white/80 hover:bg-white/10 hover:text-white border-l-transparent'
                 }`}
                 id={`menu-${item.id}`}
               >

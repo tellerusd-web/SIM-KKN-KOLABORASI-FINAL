@@ -24,74 +24,74 @@ import { KELOMPOK_LIST, DPL_LIST } from '../data/initialData';
 export const MAPPING_DEMO_KKS = {
   ketua: {
     'Kelompok 01': {
-      name: 'Rahmat Hidayat',
-      email: 'rahmat.hidayat@unmul.ac.id',
-      nim: '2109106001',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Babulu Laut',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 02': {
-      name: 'Budi Santoso',
-      email: 'budi.santoso@unmul.ac.id',
-      nim: '2101016023',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Babulu Darat',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 03': {
-      name: 'Fajar Nugraha',
-      email: 'fajar.nugraha@unmul.ac.id',
-      nim: '2103026011',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Rintik',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 04': {
-      name: 'Giri Wijaya',
-      email: 'giri.wijaya@unmul.ac.id',
-      nim: '2105126044',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Labangka Barat',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 05': {
-      name: 'Nabila Az-Zahra',
-      email: 'nabila.azzahra@unmul.ac.id',
-      nim: '2106026090',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Labangka',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     }
   },
   mahasiswa: {
     'Kelompok 01': {
-      name: 'Aisyah Putri',
-      email: 'aisyah.putri@unmul.ac.id',
-      nim: '2109106012',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Babulu Laut',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 02': {
-      name: 'Siti Aminah',
-      email: 'siti.aminah@unmul.ac.id',
-      nim: '2102036045',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Babulu Darat',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 03': {
-      name: 'Dewi Lestari',
-      email: 'dewi.lestari@unmul.ac.id',
-      nim: '2104056088',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Rintik',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 04': {
-      name: 'Giri Wijaya',
-      email: 'giri.wijaya@unmul.ac.id',
-      nim: '2105126044',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Labangka Barat',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     },
     'Kelompok 05': {
-      name: 'Nabila Az-Zahra',
-      email: 'nabila.azzahra@unmul.ac.id',
-      nim: '2106026090',
+      name: '',
+      email: '',
+      nim: '',
       desa: 'Desa Labangka',
       dpl: 'Dr. H. Rais Abdullah, MA., Ph.D'
     }
@@ -163,7 +163,7 @@ export default function PengaturanView({
     let nextDpl = dplName;
 
     if (selectedRole === 'admin') {
-      nextName = 'Prof. Dr. H. Masjaya, M.Si.';
+      nextName = 'Kiswanto, S.Hut., MP., Ph.D.';
       nextEmail = 'lp2m.admin@unmul.ac.id';
     } else if (selectedRole === 'dpl') {
       nextName = 'Dr. H. Rais Abdullah, MA., Ph.D';
@@ -172,16 +172,16 @@ export default function PengaturanView({
     } else if (selectedRole === 'ketua') {
       const activeKel = (nextKel && nextKel in MAPPING_DEMO_KKS.ketua) ? nextKel as keyof typeof MAPPING_DEMO_KKS.ketua : 'Kelompok 01';
       const data = MAPPING_DEMO_KKS.ketua[activeKel];
-      nextName = data.name;
-      nextEmail = data.email;
-      nextNim = data.nim;
+      nextName = data.name || `Ketua ${activeKel}`;
+      nextEmail = data.email || `ketua.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
+      nextNim = data.nim || 'Belum diatur';
       nextKel = activeKel;
     } else {
       const activeKel = (nextKel && nextKel in MAPPING_DEMO_KKS.mahasiswa) ? nextKel as keyof typeof MAPPING_DEMO_KKS.mahasiswa : 'Kelompok 01';
       const data = MAPPING_DEMO_KKS.mahasiswa[activeKel];
-      nextName = data.name;
-      nextEmail = data.email;
-      nextNim = data.nim;
+      nextName = data.name || `Anggota ${activeKel}`;
+      nextEmail = data.email || `anggota.${activeKel.toLowerCase().replace(' ', '')}@unmul.ac.id`;
+      nextNim = data.nim || 'Belum diatur';
       nextKel = activeKel;
     }
 
@@ -224,11 +224,11 @@ export default function PengaturanView({
             onClick={() => handleRolePreset('admin')}
             className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${
               role === 'admin' 
-                ? 'border-teal-500 bg-teal-50/50 ring-1 ring-teal-500' 
+                ? 'border-emerald-500 bg-emerald-50/50 ring-1 ring-emerald-500' 
                 : 'border-slate-100 hover:border-slate-300 bg-slate-50/50'
             }`}
           >
-            <ShieldCheck className="text-teal-600 mb-1" size={18} />
+            <ShieldCheck className="text-emerald-600 mb-1" size={18} />
             <p className="font-bold text-xs text-slate-800">Admin LP2M</p>
             <p className="text-[10px] text-slate-400 mt-0.5">Skenario Super Admin</p>
           </button>
@@ -239,11 +239,11 @@ export default function PengaturanView({
             onClick={() => handleRolePreset('dpl')}
             className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${
               role === 'dpl' 
-                ? 'border-teal-500 bg-teal-50/50 ring-1 ring-teal-500' 
+                ? 'border-emerald-500 bg-emerald-50/50 ring-1 ring-emerald-500' 
                 : 'border-slate-100 hover:border-slate-300 bg-slate-50/50'
             }`}
           >
-            <Users2 className="text-blue-600 mb-1" size={18} />
+            <Users2 className="text-emerald-600 mb-1" size={18} />
             <p className="font-bold text-xs text-slate-800">Dosen (DPL)</p>
             <p className="text-[10px] text-slate-400 mt-0.5">Bimbingan Kelompok</p>
           </button>
@@ -254,7 +254,7 @@ export default function PengaturanView({
             onClick={() => handleRolePreset('ketua')}
             className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${
               role === 'ketua' 
-                ? 'border-teal-500 bg-teal-50/50 ring-1 ring-teal-500' 
+                ? 'border-emerald-500 bg-emerald-50/50 ring-1 ring-emerald-500' 
                 : 'border-slate-100 hover:border-slate-300 bg-slate-50/50'
             }`}
           >
@@ -269,11 +269,11 @@ export default function PengaturanView({
             onClick={() => handleRolePreset('mahasiswa')}
             className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${
               role === 'mahasiswa' 
-                ? 'border-teal-500 bg-teal-50/50 ring-1 ring-teal-500' 
+                ? 'border-emerald-500 bg-emerald-50/50 ring-1 ring-emerald-500' 
                 : 'border-slate-100 hover:border-slate-300 bg-slate-50/50'
             }`}
           >
-            <User className="text-indigo-600 mb-1" size={18} />
+            <User className="text-emerald-600 mb-1" size={18} />
             <p className="font-bold text-xs text-slate-800">Anggota Mhs</p>
             <p className="text-[10px] text-slate-400 mt-0.5">Isi Presensi Harian</p>
           </button>
@@ -295,7 +295,7 @@ export default function PengaturanView({
                     onClick={() => handleRolePreset(role, key)}
                     className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all flex flex-col justify-between ${
                       isActive 
-                        ? 'border-teal-500 bg-teal-50/40 ring-1 ring-teal-500 shadow-2xs' 
+                        ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-2xs' 
                         : 'border-slate-100 hover:border-slate-200 bg-slate-50/50'
                     }`}
                   >
@@ -304,8 +304,10 @@ export default function PengaturanView({
                       <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{data.desa}</p>
                     </div>
                     <div className="mt-2 pt-1.5 border-t border-slate-100 w-full">
-                      <p className="text-[10px] text-teal-700 font-bold truncate">{data.name}</p>
-                      <p className="text-[9px] text-slate-400 mt-0.5 font-mono truncate">{data.nim}</p>
+                      <p className="text-[10px] text-emerald-600 font-bold truncate">
+                        {role === 'ketua' ? 'Ketua Kelompok' : 'Anggota Mhs'}
+                      </p>
+                      <p className="text-[9px] text-slate-400 mt-0.5 font-mono truncate">Belum diatur</p>
                     </div>
                   </button>
                 );

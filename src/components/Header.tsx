@@ -60,7 +60,7 @@ export default function Header({
     const defaultSessions = {
       admin: {
         role: 'admin' as const,
-        name: 'Prof. Dr. H. Masjaya, M.Si. (LP2M)',
+        name: 'Kiswanto, S.Hut., MP., Ph.D. (LP2M)',
         email: 'lp2m@unmul.ac.id'
       },
       dpl: {
@@ -71,16 +71,16 @@ export default function Header({
       },
       ketua: {
         role: 'ketua' as const,
-        name: 'Rahmat Hidayat (Ketua)',
-        email: 'rahmat.hidayat@unmul.ac.id',
-        nim: '2109106001',
+        name: 'Ketua Kelompok',
+        email: 'ketua@unmul.ac.id',
+        nim: '',
         kelompok: 'Kelompok 01'
       },
       mahasiswa: {
         role: 'mahasiswa' as const,
-        name: 'Aisyah Putri (Anggota)',
-        email: 'aisyah.putri@unmul.ac.id',
-        nim: '2109106012',
+        name: 'Anggota Mahasiswa',
+        email: 'mahasiswa@unmul.ac.id',
+        nim: '',
         kelompok: 'Kelompok 01'
       }
     };
@@ -130,7 +130,7 @@ export default function Header({
                 onClick={() => handleQuickSwitch(r)}
                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-all cursor-pointer ${
                   isActive 
-                    ? 'bg-[#1E3A8A] text-white shadow-3xs' 
+                    ? 'bg-emerald-700 text-white shadow-3xs' 
                     : 'text-slate-500 hover:bg-slate-200/60'
                 }`}
               >
@@ -218,7 +218,7 @@ export default function Header({
             onClick={() => { setIsProfileOpen(!isProfileOpen); setIsNotifOpen(false); }}
             className="flex items-center gap-1.5 p-1 hover:bg-slate-50 rounded-lg cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-full bg-blue-100 border text-blue-800 flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-full bg-emerald-100 border text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0">
               {session.name.charAt(0)}
             </div>
             <ChevronDown size={14} className="text-slate-400 hidden sm:block" />
@@ -240,28 +240,28 @@ export default function Header({
                   className="w-full text-left px-2 py-1.5 hover:bg-slate-50 rounded-lg font-semibold text-slate-700 flex items-center justify-between"
                 >
                   <span>Admin LP2M</span>
-                  {session.role === 'admin' && <span className="w-1.5 h-1.5 rounded-full bg-blue-900"></span>}
+                  {session.role === 'admin' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>}
                 </button>
                 <button 
                   onClick={() => handleQuickSwitch('dpl')}
                   className="w-full text-left px-2 py-1.5 hover:bg-slate-50 rounded-lg font-semibold text-slate-700 flex items-center justify-between"
                 >
                   <span>DPL (Pembimbing)</span>
-                  {session.role === 'dpl' && <span className="w-1.5 h-1.5 rounded-full bg-blue-900"></span>}
+                  {session.role === 'dpl' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>}
                 </button>
                 <button 
                   onClick={() => handleQuickSwitch('ketua')}
                   className="w-full text-left px-2 py-1.5 hover:bg-slate-50 rounded-lg font-semibold text-slate-700 flex items-center justify-between"
                 >
                   <span>Ketua Kelompok</span>
-                  {session.role === 'ketua' && <span className="w-1.5 h-1.5 rounded-full bg-blue-900"></span>}
+                  {session.role === 'ketua' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>}
                 </button>
                 <button 
                   onClick={() => handleQuickSwitch('mahasiswa')}
                   className="w-full text-left px-2 py-1.5 hover:bg-slate-50 rounded-lg font-semibold text-slate-700 flex items-center justify-between"
                 >
                   <span>Mahasiswa Anggota</span>
-                  {session.role === 'mahasiswa' && <span className="w-1.5 h-1.5 rounded-full bg-blue-900"></span>}
+                  {session.role === 'mahasiswa' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>}
                 </button>
               </div>
             </div>

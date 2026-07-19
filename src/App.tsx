@@ -47,54 +47,113 @@ export default function App() {
   // Core Persistent States with Initial Fallbacks
   const [session, setSession] = useState<UserSession>(() => {
     const saved = localStorage.getItem('sim_kkn_session');
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && parsed.name && (parsed.name.includes('Masjaya') || parsed.name.includes('Mas Jaya'))) {
+          parsed.name = parsed.name.includes('(LP2M)') ? 'Kiswanto, S.Hut., MP., Ph.D. (LP2M)' : 'Kiswanto, S.Hut., MP., Ph.D.';
+          localStorage.setItem('sim_kkn_session', JSON.stringify(parsed));
+        }
+        return parsed;
+      } catch (e) {
+        // Fallback if parse fails
+      }
+    }
     return {
       role: 'admin',
-      name: 'Prof. Dr. H. Masjaya, M.Si.',
+      name: 'Kiswanto, S.Hut., MP., Ph.D.',
       email: 'lp2m.admin@unmul.ac.id'
     };
   });
 
   const [pesertaList, setPesertaList] = useState<Peserta[]>(() => {
     const saved = localStorage.getItem('sim_kkn_peserta');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_PESERTA;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'p-1' || p.id === 'p-2')) {
+          localStorage.removeItem('sim_kkn_peserta');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [presensiList, setPresensiList] = useState<Presensi[]>(() => {
     const saved = localStorage.getItem('sim_kkn_presensi');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_PRESENSI;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'pr-1' || p.id === 'pr-2')) {
+          localStorage.removeItem('sim_kkn_presensi');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [progjaList, setProgjaList] = useState<ProgramKerja[]>(() => {
     const saved = localStorage.getItem('sim_kkn_progja');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_PROGRAM_KERJA;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'pk-1' || p.id === 'pk-2')) {
+          localStorage.removeItem('sim_kkn_progja');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [laporanList, setLaporanList] = useState<LaporanHarian[]>(() => {
     const saved = localStorage.getItem('sim_kkn_laporan');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_LAPORAN_HARIAN;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'lh-1' || p.id === 'lh-2')) {
+          localStorage.removeItem('sim_kkn_laporan');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [dokumentasiList, setDokumentasiList] = useState<Dokumentasi[]>(() => {
     const saved = localStorage.getItem('sim_kkn_dokumentasi');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_DOKUMENTASI;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'doc-1' || p.id === 'doc-2')) {
+          localStorage.removeItem('sim_kkn_dokumentasi');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [notifications, setNotifications] = useState<KknNotification[]>(() => {
     const saved = localStorage.getItem('sim_kkn_notifications');
-    if (saved) return JSON.parse(saved);
-    const isProd = localStorage.getItem('sim_kkn_production_mode') === 'true';
-    return isProd ? [] : INITIAL_NOTIFICATIONS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.some(p => p.id === 'notif-1' || p.id === 'notif-2')) {
+          localStorage.removeItem('sim_kkn_notifications');
+          return [];
+        }
+        return parsed;
+      } catch (e) {}
+    }
+    return [];
   });
 
   // Sync state to localStorage on any changes
@@ -445,9 +504,9 @@ export default function App() {
     if (confirm('Apakah Anda ingin keluar dari sesi simulasi aktif ini?')) {
       setSession({
         role: 'mahasiswa',
-        name: 'Aisyah Putri',
-        email: 'aisyah.putri@unmul.ac.id',
-        nim: '2109106012',
+        name: 'Anggota Mahasiswa',
+        email: 'mahasiswa@unmul.ac.id',
+        nim: '',
         kelompok: 'Kelompok 01'
       });
       setCurrentView('pengaturan');
