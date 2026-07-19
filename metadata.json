@@ -1,0 +1,6 @@
+{
+  "name": "SIM KKN Kolaborasi",
+  "description": "Sistem Informasi Manajemen KKN Kolaborasi Kalimantan Timur untuk mahasiswa, Dosen Pendamping Lapangan (DPL), Ketua Kelompok, dan LP2M.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

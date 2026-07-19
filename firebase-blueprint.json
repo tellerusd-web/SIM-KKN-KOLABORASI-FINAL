@@ -1,0 +1,104 @@
+{
+  "collections": {
+    "peserta": {
+      "fields": {
+        "id": { "type": "string" },
+        "nim": { "type": "string" },
+        "nama": { "type": "string" },
+        "prodi": { "type": "string" },
+        "fakultas": { "type": "string" },
+        "noHp": { "type": "string" },
+        "email": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "lokasiKkn": { "type": "string" },
+        "namaDpl": { "type": "string" },
+        "kontakDarurat": { "type": "string" }
+      },
+      "indexes": []
+    },
+    "presensi": {
+      "fields": {
+        "id": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "nim": { "type": "string" },
+        "namaMahasiswa": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "lokasiKkn": { "type": "string" },
+        "status": { "type": "string" },
+        "jam": { "type": "string" },
+        "kondisiKesehatan": { "type": "string" },
+        "catatan": { "type": "string" },
+        "fotoUrl": { "type": "string" },
+        "lokasiPresensi": { "type": "string" }
+      },
+      "indexes": []
+    },
+    "progja": {
+      "fields": {
+        "id": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "namaProgram": { "type": "string" },
+        "bidang": { "type": "string" },
+        "tujuan": { "type": "string" },
+        "sasaran": { "type": "string" },
+        "lokasi": { "type": "string" },
+        "tanggalRencana": { "type": "string" },
+        "penanggungJawab": { "type": "string" },
+        "mitra": { "type": "string" },
+        "status": { "type": "string" },
+        "catatanDpl": { "type": "string" }
+      },
+      "indexes": []
+    },
+    "laporan": {
+      "fields": {
+        "id": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "namaKegiatan": { "type": "string" },
+        "lokasiKegiatan": { "type": "string" },
+        "waktuKegiatan": { "type": "string" },
+        "sasaranKegiatan": { "type": "string" },
+        "jumlahPeserta": { "type": "number" },
+        "hasilKegiatan": { "type": "string" },
+        "kendala": { "type": "string" },
+        "solusi": { "type": "string" },
+        "dokumenPendukung": { "type": "string" },
+        "statusValidasi": { "type": "string" },
+        "catatanDpl": { "type": "string" }
+      },
+      "indexes": []
+    },
+    "dokumentasi": {
+      "fields": {
+        "id": { "type": "string" },
+        "namaKegiatan": { "type": "string" },
+        "tanggalKegiatan": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "lokasi": { "type": "string" },
+        "kategori": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "keterangan": { "type": "string" },
+        "namaPengunggah": { "type": "string" },
+        "catatanDpl": { "type": "string" }
+      },
+      "indexes": []
+    },
+    "notifications": {
+      "fields": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "kelompok": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "indexes": []
+    }
+  },
+  "auth": {
+    "providers": ["anonymous", "email"],
+    "mfa": "none"
+  }
+}
